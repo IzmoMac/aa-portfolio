@@ -1,5 +1,8 @@
 ---
+import SunIconUrl from "../assets/B_sunny.svg?url";
+import MoonIconUrl from "../assets/N_night-sky.svg?url";
 ---
+
 <div class="theme-toggle-wrap">
   <button
     class="theme-toggle"
@@ -9,8 +12,8 @@
     title="Press ‘t’ to toggle theme"
   >
     <span class="label sr-only">Toggle theme</span>
-    <span class="icon sun" aria-hidden="true">☀️</span>
-    <span class="icon moon" aria-hidden="true">🌙</span>
+    <img class="icon sun" src={SunIconUrl} alt="" aria-hidden="true" width="16" height="16" decoding="async" />
+    <img class="icon moon" src={MoonIconUrl} alt="" aria-hidden="true" width="16" height="16" decoding="async" />
   </button>
   <span class="tooltip" role="tooltip">Press ‘t’ to toggle</span>
   </div>
@@ -75,10 +78,10 @@
   }
   .theme-toggle:hover { filter: brightness(1.02); }
   .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .icon { font-size: 1rem; line-height: 1; display: none; }
+  .icon { width: 1rem; height: 1rem; line-height: 1; display: none; }
   /* Icon swap based on theme */
-  :global(html[data-theme="light"]) .sun { display: inline; }
-  :global(html[data-theme="dark"]) .moon { display: inline; }
+  :global(html[data-theme="light"]) .moon { display: inline; }
+  :global(html[data-theme="dark"]) .sun { display: inline; }
   /* Keep visible on all sizes */
 
   /* Simple tooltip */

@@ -49,17 +49,20 @@
     0 2px 6px rgba(0,0,0,0.45), 0 8px 24px rgba(0,0,0,0.55), 0 16px 32px rgba(0,0,0,0.55);
 }
 
-/* Override with OKLCH when supported */
+/* Override with OKLCH when supported
+   Note: Neutral ramps use chroma 0.03 and hue 189.
+   If using a UI colors generator, set C=0.03, H=189 for neutrals. */
 @supports (color: oklch(0 0 0)) {
   :root {
-    --bg-dark: oklch(0.92 0 189);
-    --bg: oklch(0.96 0 189);
-    --bg-light: oklch(1 0 189);
-    --text: oklch(0.15 0 189);
-    --text-muted: oklch(0.4 0 189);
-    --highlight: oklch(1 0 189);
-    --border: oklch(0.6 0 189);
-    --border-muted: oklch(0.7 0 189);
+    /* Light ("white") theme */
+    --bg-dark: oklch(0.92 0.015 189);
+    --bg: oklch(0.96 0.015 189);
+    --bg-light: oklch(1 0.015 189);
+    --text: oklch(0.15 0.03 189);
+    --text-muted: oklch(0.4 0.03 189);
+    --highlight: oklch(1 0.03 189);
+    --border: oklch(0.6 0.03 189);
+    --border-muted: oklch(0.7 0.03 189);
     --primary: oklch(0.4 0.1 189);
     --secondary: oklch(0.4 0.1 9);
     --danger: oklch(0.5 0.05 30);
@@ -72,20 +75,21 @@
       0 2px 6px oklch(0.6 0 189 / 0.25), 0 8px 24px oklch(0.6 0 189 / 0.33), 0 16px 32px oklch(0.6 0 189 / 0.33);
   }
   :root[data-theme="dark"] {
-    --bg-dark: oklch(0.24 0 189);
-    --bg: oklch(0.22 0 189);
-    --bg-light: oklch(0.28 0 189);
-    --text: oklch(0.97 0 189);
-    --text-muted: oklch(0.78 0 189);
-    --highlight: oklch(0.3 0 189);
-    --border: oklch(0.45 0 189);
-    --border-muted: oklch(0.35 0 189);
-    --primary: oklch(0.75 0.1 189);
-    --secondary: oklch(0.75 0.1 9);
+    /* Dark theme */
+    --bg-dark: oklch(0.1 0.015 189);
+    --bg: oklch(0.15 0.015 189);
+    --bg-light: oklch(0.2 0.015 189);
+    --text: oklch(0.96 0.03 189);
+    --text-muted: oklch(0.76 0.03 189);
+    --highlight: oklch(0.5 0.03 189);
+    --border: oklch(0.4 0.03 189);
+    --border-muted: oklch(0.3 0.03 189);
+    --primary: oklch(0.76 0.1 189);
+    --secondary: oklch(0.76 0.1 9);
     --danger: oklch(0.7 0.05 30);
-    --warning: oklch(0.75 0.05 100);
-    --success: oklch(0.75 0.05 160);
-    --info: oklch(0.75 0.05 260);
+    --warning: oklch(0.7 0.05 100);
+    --success: oklch(0.7 0.05 160);
+    --info: oklch(0.7 0.05 260);
     --accent: var(--primary);
     --accent-dark: oklch(0.62 0.1 189);
     --box-shadow:
