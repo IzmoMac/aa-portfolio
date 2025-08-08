@@ -44,3 +44,48 @@
 - Don’t commit secrets. Anything in `public/` is publicly served.
 - Update `astro.config.mjs` `site` URL before deploy.
 - Keep `wrangler.jsonc` `compatibility_date` current; deploy only from built `dist/`.
+
+## Theming & UI System
+- Theme is driven by CSS custom properties with OKLCH values and sRGB fallbacks.
+  - Light tokens live in `:root`; dark overrides in `:root[data-theme="dark"]`.
+  - Core tokens: `--bg-dark`, `--bg`, `--bg-light`, `--text`, `--text-muted`, `--highlight`, `--border`, `--border-muted`, `--primary`, `--secondary`, `--danger`, `--warning`, `--success`, `--info`.
+  - For older browsers, sRGB fallbacks are defined; OKLCH overrides within `@supports (color: oklch(0 0 0))` in `src/styles/global.css`.
+- Dark/light mode:
+  - Initial theme is set inline in `src/components/BaseHead.astro` based on `localStorage` or `prefers-color-scheme` to avoid FOUC.
+  - The `<html>` element carries `data-theme="light|dark"` and `color-scheme` is kept in sync.
+  - A persistent toggle lives in `src/components/ThemeToggle.astro` and is included by `Header.astro`. It also supports the keyboard shortcut `t` and updates `aria-pressed`.
+- Usage guidelines for styles:
+  - Always reference theme vars (e.g., `color: var(--text)`, links `var(--primary)`, borders `var(--border-muted)`).
+  - Do not hardcode colors in components; prefer tokens and `var(--box-shadow)` for elevation.
+  - Background: the `body` owns the page background (gradient from `--bg-dark` to `--bg`). Keep component backgrounds transparent unless a card/surface (`background: var(--bg-light)`).
+
+## Layout & Background
+- `body` is a flex column with `min-height: 100svh` so the footer sits at the bottom when content is short.
+- Gradient background is responsive (percentage-based) and should not be overridden at page/component level.
+- Footer background is transparent to let the body gradient continue.
+
+## Header & Footer
+- Header (`src/components/Header.astro`):
+  - Site mark uses self-hosted Cutive Mono (`.logo`).
+  - Navigation: Home, Blog, About. Social area contains only a GitHub link to `https://github.com/izmomac` and the theme toggle.
+- Footer (`src/components/Footer.astro`):
+  - Copyright: `© YEAR Ismo Makkonen`. No other networks.
+
+## Fonts
+- Body font: Atkinson (self-hosted woff).
+- Logo/accent font: Cutive Mono (self-hosted TTF) with local fallbacks.
+- Preloads are declared in `BaseHead.astro`.
+  - When adding fonts, include proper preload and `@font-face` in `src/styles/global.css`.
+
+## Accessibility
+- Theme toggle uses `aria-pressed` and supports keyboard (`t`).
+- Tooltip on the toggle is positioned below and right-aligned; it’s revealed on hover or focus-visible and respects theme tokens.
+- Prefer semantic HTML elements and visible focus states.
+
+## Content & Components
+- New pages should import and use `BaseHead`, `Header`, and `Footer` to inherit theme and layout.
+- Cards/surfaces should use `background: var(--bg-light)`, `color: var(--text)`, and `box-shadow: var(--box-shadow)`.
+- Dates and subdued text should use `var(--text-muted)`.
+
+## Keyboard Shortcuts
+- `t`: toggles light/dark mode (handled by `ThemeToggle.astro`).
