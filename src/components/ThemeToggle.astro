@@ -50,15 +50,22 @@
 
 <style>
   .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    margin: 0;
     border: 1px solid var(--border);
     background: var(--bg-light);
     color: var(--text);
-    border-radius: 999px;
-    padding: .35rem .6rem;
+    border-radius: 8px;
     cursor: pointer;
   }
   .theme-toggle:hover { filter: brightness(1.02); }
-  .icon { font-size: 1rem; display: none; }
+  .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .icon { font-size: 1rem; line-height: 1; display: none; }
   /* Icon swap based on theme */
   :global(html[data-theme="light"]) .sun { display: inline; }
   :global(html[data-theme="dark"]) .moon { display: inline; }
