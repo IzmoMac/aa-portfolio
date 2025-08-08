@@ -22,12 +22,12 @@ import Footer from '../components/Footer.astro';
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-        color: #fff;
+        background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+        color: var(--highlight);
         padding: 0.4rem 0.75rem;
         border-radius: 999px;
         font-size: 0.9rem;
-        box-shadow: 0 6px 24px rgba(var(--gray), 30%);
+        box-shadow: var(--box-shadow);
       }
       .title {
         margin: 0;
@@ -35,7 +35,7 @@ import Footer from '../components/Footer.astro';
       }
       .summary {
         margin: 0;
-        color: rgb(var(--gray));
+        color: var(--text-muted);
       }
       .grid {
         display: grid;
@@ -46,7 +46,7 @@ import Footer from '../components/Footer.astro';
         grid-column: span 12;
         padding: 1.25rem;
         border-radius: 14px;
-        background: #fff;
+        background: var(--bg-light);
         box-shadow: var(--box-shadow);
       }
       .card h3 {
@@ -61,12 +61,12 @@ import Footer from '../components/Footer.astro';
       .chip {
         padding: 0.35rem 0.65rem;
         border-radius: 999px;
-        background: rgb(var(--gray-light));
-        color: rgb(var(--gray-dark));
+        background: var(--bg);
+        color: var(--text);
         font-size: 0.95rem;
       }
       .muted {
-        color: rgb(var(--gray));
+        color: var(--text-muted);
       }
       @media (min-width: 860px) {
         .card.span-6 { grid-column: span 6; }

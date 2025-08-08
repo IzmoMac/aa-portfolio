@@ -10,14 +10,14 @@ import Footer from '../components/Footer.astro';
     <BaseHead title="404 — Page Not Found" description="The page you requested could not be found." />
     <style>
       .wrap { text-align: center; padding: 3rem 0; }
-      .big { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 0.25em; }
-      .muted { color: rgb(var(--gray)); margin-bottom: 1.25rem; }
+      .big { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 0.25em; color: var(--text); }
+      .muted { color: var(--text-muted); margin-bottom: 1.25rem; }
       .cta {
         display: inline-block;
         padding: 0.6rem 1rem;
         border-radius: 10px;
-        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-        color: #fff;
+        background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+        color: var(--highlight);
         text-decoration: none;
         box-shadow: var(--box-shadow);
       }

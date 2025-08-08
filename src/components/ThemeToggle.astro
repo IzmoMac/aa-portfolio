@@ -1,0 +1,36 @@
+---
+---
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+  <span class="sr-only">Toggle theme</span>
+  <span class="icon" aria-hidden="true">🌓</span>
+</button>
+
+<script is:inline>
+  const btn = document.currentScript?.previousElementSibling as HTMLButtonElement | null;
+  const doc = document.documentElement;
+  function setTheme(theme) {
+    doc.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    doc.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+  }
+  function toggleTheme() {
+    const next = doc.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+  btn?.addEventListener('click', toggleTheme);
+</script>
+
+<style>
+  .theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--bg-light);
+    color: var(--text);
+    border-radius: 999px;
+    padding: .35rem .6rem;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { filter: brightness(1.02); }
+  .icon { font-size: 1rem; }
+  @media (max-width: 720px) { .theme-toggle { display: none; } }
+</style>
+
