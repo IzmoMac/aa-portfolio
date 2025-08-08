@@ -5,7 +5,7 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
+    <h2 class="logo"><a href="/">{SITE_TITLE}</a></h2>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
@@ -31,10 +31,21 @@ import HeaderLink from './HeaderLink.astro';
 		background: white;
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
+  h2 {
+    margin: 0;
+  }
+  .logo {
+    font-family: 'Cutive Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 1.9rem; /* slightly larger for presence */
+    line-height: 1.1;  /* even vertical rhythm */
+    letter-spacing: -0.03em; /* subtle condensed feel */
+    white-space: nowrap;
+  }
+  .logo a,
+  .logo a.active {
+    padding: 1em 0.5em; /* match nav link padding for even margins */
+    border-bottom: 0;
+  }
 
 	h2 a,
 	h2 a.active {

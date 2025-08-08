@@ -30,6 +30,14 @@
 	font-style: normal;
 	font-display: swap;
 }
+/* Self-hosted Cutive Mono for logo */
+@font-face {
+  font-family: "Cutive Mono";
+  src: url("/fonts/CutiveMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 body {
 	font-family: "Atkinson", sans-serif;
 	margin: 0;
