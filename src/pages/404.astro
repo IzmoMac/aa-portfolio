@@ -1,11 +1,38 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <title>404 - Page Not Found</title>
+    <BaseHead title="404 — Page Not Found" description="The page you requested could not be found." />
+    <style>
+      .wrap { text-align: center; padding: 3rem 0; }
+      .big { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 0.25em; }
+      .muted { color: rgb(var(--gray)); margin-bottom: 1.25rem; }
+      .cta {
+        display: inline-block;
+        padding: 0.6rem 1rem;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        color: #fff;
+        text-decoration: none;
+        box-shadow: var(--box-shadow);
+      }
+      .cta:hover { filter: brightness(1.02); }
+    </style>
   </head>
   <body>
-    <h1>404 - Page Not Found</h1>
-    <p>The page you are looking for does not exist.</p>
-    <a href="/">Go back home</a>
+    <Header />
+    <main>
+      <section class="wrap" aria-labelledby="nf-title">
+        <h1 id="nf-title" class="big">404</h1>
+        <p class="muted">Sorry, the page you’re looking for doesn’t exist.</p>
+        <a class="cta" href="/">Go back home</a>
+      </section>
+    </main>
+    <Footer />
   </body>
 </html>
